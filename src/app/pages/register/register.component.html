@@ -1,0 +1,30 @@
+<section class="login-wrapper">
+  <div class="card shadow login-card">
+    <div class="card-body p-4">
+      <h1 class="h3 text-center mb-2">Registro</h1>
+      <p class="text-center text-muted mb-4">Crea una cuenta de usuario</p>
+
+      <form (ngSubmit)="register()">
+        <label class="form-label">Nombre</label>
+        <input class="form-control mb-3" type="text" name="name" [(ngModel)]="user.name" placeholder="Tu nombre" required>
+
+        <label class="form-label">Email</label>
+        <input class="form-control mb-3" type="email" name="email" [(ngModel)]="user.email" placeholder="correo@email.com" required>
+
+        <label class="form-label">Contraseña</label>
+        <input class="form-control mb-3" type="password" name="password" [(ngModel)]="user.password" placeholder="******" required>
+
+        @if (error) {
+          <div class="alert alert-danger py-2">{{ error }}</div>
+        }
+
+        <button class="btn btn-success w-100" type="submit">Registrarme</button>
+      </form>
+
+      <hr>
+      <p class="text-center mb-0">
+        ¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a>
+      </p>
+    </div>
+  </div>
+</section>

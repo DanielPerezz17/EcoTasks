@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/users/users.component.css"],
+  "sourcesContent": [":host{display:block;min-height:100vh;background:#f5fbf6}.user-card{border:0}.summary-box{background:#f5fbf6;border-radius:12px;padding:12px}.summary-box span{display:block;color:#6c757d;font-size:.85rem}.summary-box strong{font-size:1.6rem;color:#198754}\n"],
+  "mappings": ";AAAA;AAAM,WAAQ;AAAM,cAAW;AAAM,cAAW;AAAO;AAAC,CAAC;AAAU,UAAO;AAAC;AAAC,CAAC;AAAY,cAAW;AAAQ,iBAAc;AAAK,WAAQ;AAAI;AAAC,CAA/D,YAA4E;AAAK,WAAQ;AAAM,SAAM;AAAQ,aAAU;AAAM;AAAC,CAA9H,YAA2I;AAAO,aAAU;AAAO,SAAM;AAAO;",
+  "names": []
+}

@@ -1,0 +1,159 @@
+<app-navbar />
+
+<main class="dashboard-page">
+  <section class="container py-5">
+    @if (tasks$ | async; as tasks) {
+      @if (authService.isAdmin()) {
+        <div class="admin-dashboard">
+          <h1>Dashboard de administrador</h1>
+
+          <p class="text-muted">
+            Estadísticas globales de todas las tareas registradas por todos los
+            usuarios.
+          </p>
+
+          <div class="row g-3 mt-3">
+            <div class="col-md-3">
+              <div class="admin-stat-card">
+                <h3>Total tareas</h3>
+                <p>{{ tasks.length }}</p>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="admin-stat-card">
+                <h3>Completadas</h3>
+                <p>{{ getCompletedTasks(tasks).length }}</p>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="admin-stat-card">
+                <h3>Pendientes</h3>
+                <p>{{ getPendingTasks(tasks).length }}</p>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="admin-stat-card">
+                <h3>Puntos totales</h3>
+                <p>{{ getTotalPoints(tasks) }}</p>
+              </div>
+            </div>
+          </div>
+
+          <app-statistics [tasks]="tasks" />
+        </div>
+      } @else {
+        <div class="hero-card mb-4">
+          <div>
+            <span class="dashboard-label">Mi panel ecológico</span>
+
+            <h1>Bienvenido, {{ authService.getUserName() }}</h1>
+
+            <p>
+              Aquí puedes ver el resumen de tareas, progreso ambiental, puntos
+              conseguidos y actividades pendientes dentro de EcoTasks.
+            </p>
+          </div>
+
+          <div class="progress-circle">
+            <strong>{{ getProgress(tasks) }}%</strong>
+            <span>progreso</span>
+          </div>
+        </div>
+
+        <app-statistics [tasks]="tasks" />
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-4">
+            <article class="info-card">
+              <div class="icon-box">🌱</div>
+              <h2>Tareas completadas</h2>
+              <p>
+                Has completado {{ getCompletedTasks(tasks).length }} tareas
+                sostenibles. Cada tarea completada suma puntos y mejora tu
+                impacto ecológico.
+              </p>
+            </article>
+          </div>
+
+          <div class="col-lg-4">
+            <article class="info-card">
+              <div class="icon-box">⏳</div>
+              <h2>Tareas pendientes</h2>
+              <p>
+                Tienes {{ getPendingTasks(tasks).length }} tareas pendientes.
+                Revísalas para seguir aumentando tu progreso dentro de la
+                plataforma.
+              </p>
+            </article>
+          </div>
+
+          <div class="col-lg-4">
+            <article class="info-card">
+              <div class="icon-box">⭐</div>
+              <h2>Puntos eco</h2>
+              <p>
+                Actualmente tienes {{ getTotalPoints(tasks) }} puntos eco. Los
+                puntos se obtienen al completar acciones positivas para el medio
+                ambiente.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-8">
+            <section class="panel-card">
+              <div class="section-title">
+                <div>
+                  <h2>Resumen de actividad</h2>
+                  <p>Estado general de tus tareas registradas.</p>
+                </div>
+              </div>
+
+              <div class="activity-list">
+                <div>
+                  <span>Total de tareas</span>
+                  <strong>{{ tasks.length }}</strong>
+                </div>
+
+                <div>
+                  <span>Completadas</span>
+                  <strong>{{ getCompletedTasks(tasks).length }}</strong>
+                </div>
+
+                <div>
+                  <span>Pendientes</span>
+                  <strong>{{ getPendingTasks(tasks).length }}</strong>
+                </div>
+
+                <div>
+                  <span>Alta prioridad pendientes</span>
+                  <strong>{{ getHighPriorityTasks(tasks) }}</strong>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="col-lg-4">
+            <section class="panel-card impact-card">
+              <h2>Impacto ambiental</h2>
+              <p>
+                Tu participación ayuda a fomentar hábitos más responsables como
+                el reciclaje, el ahorro energético y el cuidado de la
+                biodiversidad.
+              </p>
+
+              <div class="impact-score">
+                {{ getTotalPoints(tasks) }}
+                <span>puntos</span>
+              </div>
+            </section>
+          </div>
+        </div>
+      }
+    }
+  </section>
+</main>

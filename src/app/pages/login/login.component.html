@@ -1,0 +1,41 @@
+<section class="login-wrapper">
+  <div class="card shadow login-card">
+    <div class="card-body p-4">
+      <h1 class="h3 text-center mb-2">EcoTasks</h1>
+      <p class="text-center text-muted mb-4">
+        Inicia sesión con tus credenciales
+      </p>
+
+      <form (ngSubmit)="login()">
+        <label class="form-label">Email</label>
+        <input
+          class="form-control mb-3"
+          type="email"
+          name="email"
+          [(ngModel)]="credentials.email"
+          placeholder="usuario@ecotasks.com"
+          required
+        />
+
+        <label class="form-label">Contraseña</label>
+        <input
+          class="form-control mb-3"
+          type="password"
+          name="password"
+          [(ngModel)]="credentials.password"
+          placeholder="******"
+          required
+        />
+
+        <div *ngIf="error" class="alert alert-danger py-2">{{ error }}</div>
+
+        <button class="btn btn-success w-100" type="submit">Entrar</button>
+      </form>
+
+      <hr />
+      <p class="text-center mb-0">
+        ¿No tienes cuenta? <a routerLink="/registro">Regístrate</a>
+      </p>
+    </div>
+  </div>
+</section>

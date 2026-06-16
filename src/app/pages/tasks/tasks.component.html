@@ -1,0 +1,12 @@
+<app-navbar />
+
+<main class="container py-4">
+  <h1 class="h3 mb-4">Tareas</h1>
+
+  <app-task-form [taskToEdit]="selectedTask" (saveTask)="onSaveTask($event)" (cancelEdit)="selectedTask = null" />
+  <app-task-filter (filterChange)="onFilterChange($event)" />
+
+  @if (filteredTasks$ | async; as filteredTasks) {
+    <app-task-list [tasks]="filteredTasks" (editTask)="edit($event)" (deleteTask)="delete($event)" (toggleTask)="toggle($event)" />
+  }
+</main>

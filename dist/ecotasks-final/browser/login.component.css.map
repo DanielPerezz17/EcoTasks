@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/login/login.component.css"],
+  "sourcesContent": [".login-wrapper{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#dff7e2,#f8fff9)}\n.login-card{width:100%;max-width:420px;border:0;border-radius:18px}\n"],
+  "mappings": ";AAAA,CAAC;AAAc,cAAW;AAAM,WAAQ;AAAK,eAAY;AAAO,mBAAgB;AAAO;AAAA,IAAW;AAAA,MAAgB,MAAhB;AAAA,MAAuB,OAAvB;AAAA,MAA+B;AAAQ;AACzI,CAAC;AAAW,SAAM;AAAK,aAAU;AAAM,UAAO;AAAE,iBAAc;AAAI;",
+  "names": []
+}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/components/task-list/task-list.component.css"],
+  "sourcesContent": [".completed td:first-child{text-decoration:line-through;color:#6c757d}.badge{min-width:64px}\n"],
+  "mappings": ";AAAA,CAAC,UAAU,EAAE;AAAa,mBAAgB;AAAa,SAAM;AAAO;AAAC,CAAC;AAAM,aAAU;AAAI;",
+  "names": []
+}

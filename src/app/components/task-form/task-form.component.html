@@ -1,0 +1,39 @@
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-success text-white">
+    {{ editingId ? 'Editar tarea ecológica' : 'Nueva tarea ecológica' }}
+  </div>
+  <div class="card-body">
+    <form class="row g-3" (ngSubmit)="submit()">
+      <div class="col-md-4">
+        <label class="form-label">Título</label>
+        <input class="form-control" name="title" [(ngModel)]="task.title" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Categoría</label>
+        <select class="form-select" name="category" [(ngModel)]="task.category">
+          @for (category of categories; track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Prioridad</label>
+        <select class="form-select" name="priority" [(ngModel)]="task.priority">
+          @for (priority of priorities; track priority) {
+            <option [value]="priority">{{ priority }}</option>
+          }
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Puntos</label>
+        <input class="form-control" type="number" min="1" name="points" [(ngModel)]="task.points">
+      </div>
+      <div class="col-md-2 d-flex align-items-end gap-2">
+        <button class="btn btn-success" type="submit">{{ editingId ? 'Guardar' : 'Crear' }}</button>
+        @if (editingId) {
+          <button class="btn btn-outline-secondary" type="button" (click)="reset()">Cancelar</button>
+        }
+      </div>
+    </form>
+  </div>
+</div>

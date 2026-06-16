@@ -1,0 +1,18 @@
+<div class="card shadow-sm mb-4">
+  <div class="card-body row g-3 align-items-end">
+    <div class="col-md-4">
+      <label class="form-label">Estado</label>
+      <select class="form-select" [(ngModel)]="filter.status" name="status" (change)="emitFilter()">
+        <option>Todas</option><option>Completadas</option><option>Pendientes</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Categoría</label>
+      <select class="form-select" [(ngModel)]="filter.category" name="category" (change)="emitFilter()">
+        @for (category of categories; track category) {
+          <option [value]="category">{{ category }}</option>
+        }
+      </select>
+    </div>
+  </div>
+</div>

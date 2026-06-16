@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/components/navbar/navbar.component.css"],
+  "sourcesContent": [":host{display:block}.navbar{box-shadow:0 2px 10px rgba(0,0,0,.1)}.nav-link.active{font-weight:700}\n"],
+  "mappings": ";AAAA;AAAM,WAAQ;AAAK;AAAC,CAAC;AAAO,cAAW,EAAE,IAAI,KAAK,KAAK,CAAC,EAAC,CAAC,EAAC,CAAC,EAAC;AAAG;AAAC,CAAC,QAAQ,CAAC;AAAO,eAAY;AAAG;",
+  "names": []
+}

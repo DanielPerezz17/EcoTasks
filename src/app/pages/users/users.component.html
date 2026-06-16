@@ -1,0 +1,81 @@
+<app-navbar />
+
+<main class="users-page">
+  <section class="container py-5">
+    <div class="users-header mb-4">
+      <div>
+        <span class="admin-label">Panel de administrador</span>
+        <h1>Usuarios</h1>
+        <p>Consulta los clientes registrados y su progreso en EcoTasks.</p>
+      </div>
+
+      <div class="users-count">
+        <strong>{{ summaries.length }}</strong>
+        <span>usuarios</span>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      @for (summary of summaries; track summary.user.id) {
+        <div class="col-md-6 col-xl-4">
+          <article class="user-card">
+            <div class="user-top">
+              <div class="avatar">
+                {{ summary.user.name.charAt(0).toUpperCase() }}
+              </div>
+
+              <div class="flex-grow-1">
+                <h2>{{ summary.user.name }}</h2>
+                <p>{{ summary.user.email }}</p>
+              </div>
+
+              <span
+                class="role-badge"
+                [class.admin]="summary.user.role === 'admin'"
+              >
+                {{ summary.user.role }}
+              </span>
+            </div>
+
+            <div class="stats-grid">
+              <div>
+                <span>Puntos</span>
+                <strong>{{ summary.totalPoints }}</strong>
+              </div>
+
+              <div>
+                <span>Completadas</span>
+                <strong>{{ summary.completedTasks.length }}</strong>
+              </div>
+            </div>
+
+            <div class="tasks-section">
+              <h3>Tareas completadas</h3>
+
+              @if (summary.completedTasks.length === 0) {
+                <div class="empty-state">
+                  Este usuario aún no tiene tareas completadas.
+                </div>
+              } @else {
+                <ul>
+                  @for (task of summary.completedTasks; track task.id) {
+                    <li>
+                      <div>
+                        <strong>{{ task.title }}</strong>
+                        <small>
+                          {{ task.category }} · Prioridad {{ task.priority }}
+                        </small>
+                      </div>
+
+                      <span>{{ task.points }} pts</span>
+                    </li>
+                  }
+                </ul>
+              }
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  </section>
+</main>
